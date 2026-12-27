@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d0e10;
+  --color-smoke: #43484f;
+  --color-owed: #0d0e10;
+  --color-paid: #5a6068;
+}
+
+/* the silver glass recipe, reused by every pane */
+:root {
+  color-scheme: light;
+  --glass: linear-gradient(135deg, #ffffffd9, #ffffff66 45%, #ffffff8c);
+  --black-glass: linear-gradient(135deg, #3b3e43, #0d0e10 55%, #24272b);
+  --edge: 1px solid #ffffffe6;
+  --shadow: 12px 16px 34px #00000038, -8px -8px 22px #ffffffb3, inset 1px 1px 0 white;
+}
+body { min-height: 100dvh; background: #d3d6da; color: var(--color-ink); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: linear-gradient(120deg, #f6f7f8 0 12%, #c0c4c9 30%, #eceef0 42%, #b9bdc3 60%, #f3f4f5 74%, #c6cace); }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+button { cursor: pointer; }
+
+@layer components {
+  .muted { color: var(--color-smoke); font-size: 14px; }
+  .label { color: var(--color-smoke); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .money { font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .link { font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .row { display: flex; min-width: 0; align-items: center; gap: 12px; }
+
+  /* surfaces */
+  .card, .table-card, .sheet, .modal { background: var(--glass); border: var(--edge); box-shadow: var(--shadow); }
+  .card { border-radius: 24px; padding: 20px; }
+  a.card:hover, a.glass:hover { background-color: white; }
+  .hero { background: var(--black-glass); color: white; border-color: #ffffff59; box-shadow: 12px 18px 36px #00000066, -8px -8px 22px #ffffffb3, inset 1px 1px 0 #ffffff59; }
+  .hero .muted, .hero .label { color: #c9cdd2; }
+  .glass { background: #ffffff8c; border: var(--edge); border-radius: 18px; padding: 12px 14px; box-shadow: 4px 6px 14px #0000001f; }
+  .sheet { border-radius: 32px; padding: 24px 18px; }
+  .modal { margin: auto; width: 92%; max-width: 520px; background-color: #e6e8eb; color: var(--color-ink); border-radius: 28px; padding: 24px; white-space: normal; text-align: left; box-shadow: 0 16px 40px #00000073, inset 1px 1px 0 white; }
+  .modal::backdrop { background: #0d0e1099; }
+
+  /* controls */
+  .btn { display: inline-flex; justify-content: center; background: var(--black-glass); color: white; font-weight: 700; border-radius: 16px; padding: 12px 22px; box-shadow: 5px 8px 18px #0000004d, inset 1px 1px 0 #ffffff59; }
+  .btn:hover { filter: brightness(1.25); }
+  .outline { background: var(--glass); color: var(--color-ink); border: var(--edge); box-shadow: 5px 8px 18px #0000002e; outline: 0 solid transparent; }
+  .outline:hover { filter: brightness(1.05); }
+  .outline:focus-visible { outline: 3px solid var(--color-ink); }
+  .field { display: block; width: 100%; margin-top: 6px; background: #ffffffb3; border: 1px solid #757b84; border-radius: 14px; padding: 11px 14px; box-shadow: inset 2px 3px 7px #0000001f; }
+  .round, .avatar { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 99px; background: var(--glass); border: var(--edge); box-shadow: 3px 5px 12px #0000002e; }
+  .avatar { background: var(--black-glass); color: white; font-weight: 800; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: #ffffff80; border: var(--edge); border-radius: 99px; padding: 6px 12px; font-size: 13px; }
+  .fab { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 99px; background: linear-gradient(135deg, white, #c3c7cc); border: 2px solid white; box-shadow: 0 8px 22px #00000073; }
+  .dock { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; display: flex; gap: 10px; background: linear-gradient(135deg, #3b3e43f2, #0d0e10f2); color: white; border: 1px solid #ffffff59; border-radius: 99px; padding: 8px; box-shadow: 0 14px 34px #00000073; }
+  .dock > :is(a, button) { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 99px; outline-color: white; }
+  .dock [aria-current] { color: var(--color-ink); }
+  .dot { position: absolute; width: 48px; height: 48px; border-radius: 99px; background: linear-gradient(135deg, white, #cfd2d6); box-shadow: 0 3px 10px #00000080; }
+
+  /* dashboard */
+  .rings { width: 44px; height: 26px; background: radial-gradient(circle at 13px 13px, white 12.5px, transparent 13px), radial-gradient(circle at 31px 13px, #8b9098 12.5px, transparent 13px); }
+  .segments { display: flex; gap: 4px; margin: 16px 0 10px; }
+  .segments i { flex: 1; height: 22px; border-radius: 4px; background: #00000017; }
+  .segments .on { background: linear-gradient(#45494f, #0d0e10); }
+
+  /* tables */
+  .table-card { overflow-x: auto; border-radius: 24px; }
+  table { width: 100%; font-size: 14px; }
+  th, td { padding: 14px 16px; text-align: left; white-space: nowrap; }
+  th { color: var(--color-smoke); font-size: 12px; font-weight: 600; }
+  tbody tr { border-top: 1px solid #0000001f; }
+  .wrap { white-space: normal; min-width: 140px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .status { border: 1px solid var(--color-ink); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+  .Paid { background: var(--color-ink); color: white; }
+  .Partial { background: #c3c7cc; border-color: #c3c7cc; }
+  .Unpaid { background: white; }
+
+  /* monthly chart */
+  .bars { display: flex; justify-content: center; gap: clamp(8px, 3vw, 28px); margin: 52px 0 28px; }
+  .bar { position: relative; flex: 1; max-width: 72px; display: grid; gap: 8px; text-align: center; }
+  .track { height: 200px; display: flex; align-items: end; background: #ffffff80; border: var(--edge); border-radius: 22px; overflow: hidden; box-shadow: 6px 10px 20px #00000026; }
+  .track div { width: 100%; background: linear-gradient(#a5aab1, #6d737b); border-radius: 22px; }
+  .striped .track div { background: repeating-linear-gradient(-45deg, white 0 5px, #6d737b 5px 10px); }
+  .now .track div { background: var(--black-glass); }
+  .tip { position: absolute; top: -40px; right: 0; background: var(--color-ink); color: white; border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .bolt { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 99px; background: var(--color-ink); color: white; }
+
+  /* login graphic */
+  .orbit { position: relative; width: min(100%, 290px); aspect-ratio: 1; margin: 0 auto; }
+  .orbit i { position: absolute; inset: 0; border: 1px solid #00000033; border-radius: 50%; }
+  .orbit i:nth-child(2) { inset: 16%; }
+  .orbit i:nth-child(3) { inset: 32%; }
+  .turning { position: absolute; inset: 0; }
+  .turning::after { content: ""; position: absolute; top: 24%; left: 76%; width: 8px; height: 8px; border-radius: 9px; background: var(--color-ink); box-shadow: -170px 20px white, -40px 130px #6d737b; }
+  .center, .badge { position: absolute; display: grid; place-items: center; border-radius: 99px; }
+  .center { inset: 35%; background: var(--black-glass); color: white; box-shadow: 8px 12px 28px #00000073, -6px -6px 18px white; }
+  .badge { width: 52px; height: 52px; background: linear-gradient(135deg, white, #d5d8dc); box-shadow: 5px 8px 18px #00000040; }
+}
+
+/* loading */
+@layer components {
+  .spinner { width: 18px; height: 18px; border: 3px solid #ffffff55; border-top-color: white; border-radius: 50%; animation: turn .7s linear infinite; }
+  .bone { border-radius: 24px; border: var(--edge); background: linear-gradient(100deg, #ffffff80 40%, white 50%, #ffffff80 60%) 0 0 / 300% 100%; box-shadow: 6px 10px 22px #0000001f; animation: shimmer 1.4s linear infinite; }
+  .btn { align-items: center; gap: 10px; }
+  button:disabled { cursor: wait; opacity: .8; }
+}
+
+/* motion: always on, even when Windows "Animation effects" is off */
+.enter > *, .card.row, .glass.row, tbody tr { animation: rise .4s ease-out backwards; }
+.enter > :nth-child(2), :is(.card, .glass).row:nth-child(2), tr:nth-child(2) { animation-delay: 60ms; }
+.enter > :nth-child(3), :is(.card, .glass).row:nth-child(3), tr:nth-child(3) { animation-delay: 120ms; }
+.enter > :nth-child(n + 4), :is(.card, .glass).row:nth-child(n + 4), tr:nth-child(n + 4) { animation-delay: 180ms; }
+.pop { transform-origin: left; animation: pop .45s ease-out; }
+.segments .on { animation: pop .3s ease-out backwards; }
+.track div { transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .8, .2, 1) backwards; }
+
+/* login: the circle turns and each icon turns back the other way, so it stays upright */
+.turning { animation: turn 80s linear infinite; }
+.badge { animation: turn-back 80s linear infinite, float 5s ease-in-out infinite; }
+
+/* menu: the white circle slides and the chosen icon hops */
+.dot { transition: translate .45s cubic-bezier(.3, 1.5, .5, 1); }
+.dock [aria-current] svg { animation: hop .45s ease-out; }
+.dock > :is(a, button):hover svg { scale: 1.15; }
+.dock svg { transition: scale .2s; }
+
+button, a, .field { transition: scale .15s, background-color .2s, border-color .2s, filter .2s; }
+:is(button, a.round, a.btn, .dock a, a.card, a.glass):active { scale: .92; }
+.fab:hover { scale: 1.1; }
+a.card:hover { translate: 0 -2px; transition: translate .2s, background-color .2s, scale .15s; }
+
+.modal, .modal::backdrop { opacity: 0; transition: opacity .18s, transform .18s ease-out, overlay .18s allow-discrete, display .18s allow-discrete; }
+.modal { transform: translateY(16px); will-change: transform, opacity; }
+.modal[open], .modal[open]::backdrop { opacity: 1; transform: none; }
+@starting-style {
+  .modal[open], .modal[open]::backdrop { opacity: 0; }
+  .modal[open] { transform: translateY(16px); }
+}
+
+@keyframes turn { from { rotate: 0deg; } to { rotate: 360deg; } }
+@keyframes turn-back { from { rotate: 360deg; } to { rotate: 0deg; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { from { opacity: 0; transform: scale(.85); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes hop { 40% { transform: translateY(-9px) scale(1.15); } 70% { transform: translateY(2px); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
