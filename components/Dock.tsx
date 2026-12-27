@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { logout } from "@/app/actions/auth";
 import Icon, { type IconName } from "./Icon";
+import "./Install"; // starts listening for the install pop-up on every page
 import Modal from "./Modal";
 import SubmitButton from "./SubmitButton";
 

@@ -6,7 +6,7 @@ export default function DebtList({ customers }: { customers: Customer[] }) {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
       {customers.map((c) => (
-        <Link key={c.key} href={`/customers/${encodeURIComponent(c.key)}`} className="card row">
+        <Link key={c.id} href={`/customers/${c.id}`} className="card row">
           <span className="avatar">{c.name[0].toUpperCase()}</span>
           <span className="min-w-0 flex-1">
             <b className="block truncate">{c.name}</b>

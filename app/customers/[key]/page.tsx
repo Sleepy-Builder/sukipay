@@ -13,8 +13,8 @@ type Params = { params: Promise<{ key: string }> };
 
 async function Details({ params }: Params) {
   await requireLogin();
-  const key = decodeURIComponent((await params).key);
-  const c = (await getCustomers()).find((x) => x.key === key);
+  const { key } = await params;
+  const c = (await getCustomers()).find((x) => x.id === key);
   if (!c) redirect("/customers");
 
   return (
@@ -26,7 +26,7 @@ async function Details({ params }: Params) {
         <p className="muted mt-2">{peso(c.paid)} paid of {peso(c.total)}{c.phone && ` · ${c.phone}`}</p>
       </div>
       <div className="mt-3 flex flex-wrap gap-3">
-        {c.balance > 0 && <Modal title="Add payment" label="Add payment"><PayForm name={c.name} balance={c.balance} /></Modal>}
+        {c.balance > 0 && <Modal title="Add payment" label="Add payment"><PayForm id={c.id} name={c.name} balance={c.balance} /></Modal>}
         <Modal title="Add utang" label="Add utang" className="btn outline"><DebtForm name={c.name} /></Modal>
       </div>
 

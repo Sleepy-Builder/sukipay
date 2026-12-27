@@ -2,6 +2,7 @@ import Link from "next/link";
 import DebtList from "@/components/DebtList";
 import DebtForm from "@/components/DebtForm";
 import Icon from "@/components/Icon";
+import Install from "@/components/Install";
 import Modal from "@/components/Modal";
 import Shell from "@/components/Shell";
 import SubmitButton from "@/components/SubmitButton";
@@ -42,7 +43,7 @@ async function Dashboard() {
     <>
       <header className="mb-6 flex items-center gap-3">
         <span className="avatar"><Icon name="store" /></span>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h1 className="text-lg font-bold">Good {hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening"}!</h1>
           <Modal title="Your name" className="muted block max-w-full truncate" label={name}>
             <form action={saveName} className="grid gap-4">
@@ -51,6 +52,7 @@ async function Dashboard() {
             </form>
           </Modal>
         </div>
+        <Install />
       </header>
 
       <div className="grid gap-8 lg:grid-cols-2">

@@ -8,7 +8,7 @@ import { day, getCustomers, lastMonths, month, peso, sum, time } from "@/lib/deb
 async function Payments() {
   await requireLogin();
   const customers = await getCustomers();
-  const list = customers.flatMap((c) => c.payments.map((p) => ({ ...p, name: c.name, key: c.key }))).sort((a, b) => b.at.localeCompare(a.at));
+  const list = customers.flatMap((c) => c.payments.map((p) => ({ ...p, name: c.name, id: c.id }))).sort((a, b) => b.at.localeCompare(a.at));
   const bars = lastMonths(6).map((m) => ({ m, total: sum(list.filter((p) => month(p.at) === m).map((p) => p.amount)) }));
   const top = Math.max(...bars.map((b) => b.total), 1);
   const [before, now] = bars.slice(-2).map((b) => b.total);
@@ -36,7 +36,7 @@ async function Payments() {
         {!list.length && <p>No payments yet.</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           {list.slice(0, 30).map((p) => (
-            <Link key={p.key + p.at} href={`/customers/${encodeURIComponent(p.key)}`} className="glass row">
+            <Link key={p.id + p.at} href={`/customers/${p.id}`} className="glass row">
               <span className="avatar">{p.name[0].toUpperCase()}</span>
               <span className="min-w-0 flex-1">
                 <b className="block truncate">{p.name}</b>

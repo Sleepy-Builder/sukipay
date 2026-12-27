@@ -1,15 +1,16 @@
+import { createHash } from "crypto";
 import { db } from "./supabase";
 
 type Row = { id: number; amount: number; comment: string | null; created_at: string };
 export type Debt = {
-  id: number; name: string; phone: string | null; category: string; comment: string | null;
+  id: number; owner_id: string; name: string; phone: string | null; category: string; comment: string | null;
   amount: number; paid: number; due_date: string | null; created_at: string; payments: Row[];
 };
 export type Payment = { at: string; amount: number; comment: string | null };
 /** One line of the customer's history. Utang adds to the balance, payments subtract. */
 export type Entry = { id: string; at: string; debt?: Debt; amount: number; comment: string | null; balance: number };
 export type Customer = {
-  key: string; name: string; phone: string | null; debts: Debt[]; payments: Payment[]; history: Entry[];
+  id: string; name: string; phone: string | null; debts: Debt[]; payments: Payment[]; history: Entry[];
   total: number; paid: number; balance: number;
 };
 
@@ -27,7 +28,11 @@ export function lastMonths(n: number) {
   return Array.from({ length: n }, (_, i) => new Date(Date.UTC(y, m - n + i, 1)).toISOString().slice(0, 7));
 }
 
-function toCustomer(key: string, debts: Debt[]): Customer {
+/** Private link for a customer: a code made from the owner and the name, so the name never shows in the address bar */
+export const customerId = (owner: string, name: string) =>
+  createHash("sha256").update(`${owner}:${name.trim().toLowerCase()}`).digest("base64url").slice(0, 16);
+
+function toCustomer(debts: Debt[]): Customer {
   const total = sum(debts.map((d) => d.amount));
   const paid = sum(debts.map((d) => d.paid));
   // rows saved at the same moment are one payment split over several utang
@@ -49,12 +54,12 @@ function toCustomer(key: string, debts: Debt[]): Customer {
   ].sort((a, b) => a.at.localeCompare(b.at)).map((e) => ({ ...e, balance: (balance = sum([balance, e.amount])) }));
 
   const phone = debts.findLast((d) => d.phone)?.phone ?? null;
-  return { key, name: debts[0].name, phone, debts, payments, history, total, paid, balance };
+  return { id: customerId(debts[0].owner_id, debts[0].name), name: debts[0].name, phone, debts, payments, history, total, paid, balance };
 }
 
 export async function getCustomers() {
   const { data, error } = await (await db()).from("debts").select("*, payments(*)").order("id");
   if (error) throw new Error(error.message);
   const groups = Map.groupBy(data as Debt[], (d) => d.name.trim().toLowerCase());
-  return [...groups].map(([key, debts]) => toCustomer(key, debts)).sort((a, b) => b.balance - a.balance);
+  return [...groups.values()].map(toCustomer).sort((a, b) => b.balance - a.balance);
 }
