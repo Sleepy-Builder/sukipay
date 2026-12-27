@@ -4,6 +4,8 @@ import DebtForm from "@/components/DebtForm";
 import Icon from "@/components/Icon";
 import Modal from "@/components/Modal";
 import Shell from "@/components/Shell";
+import SubmitButton from "@/components/SubmitButton";
+import { saveName } from "@/app/actions/auth";
 import { requireLogin } from "@/lib/auth";
 import { getCustomers, lastMonths, month, peso, sum } from "@/lib/debts";
 
@@ -24,7 +26,7 @@ function Stat({ label, now, before, good }: { label: string; now: number; before
 }
 
 async function Dashboard() {
-  const email = await requireLogin();
+  const name = await requireLogin();
   const customers = await getCustomers();
   const total = sum(customers.map((c) => c.total));
   const paid = sum(customers.map((c) => c.paid));
@@ -42,7 +44,12 @@ async function Dashboard() {
         <span className="avatar"><Icon name="store" /></span>
         <div className="min-w-0">
           <h1 className="text-lg font-bold">Good {hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening"}!</h1>
-          <p className="muted truncate">{email}</p>
+          <Modal title="Your name" className="muted block max-w-full truncate" label={name}>
+            <form action={saveName} className="grid gap-4">
+              <label>Name<input name="name" defaultValue={name.includes("@") ? "" : name} maxLength={40} required className="field" /></label>
+              <SubmitButton>Save name</SubmitButton>
+            </form>
+          </Modal>
         </div>
       </header>
 

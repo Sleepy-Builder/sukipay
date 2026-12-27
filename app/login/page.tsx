@@ -11,6 +11,7 @@ async function LoginForm({ searchParams }: Search) {
   const { new: isNew, msg } = await searchParams;
   return (
     <form key={isNew} action={isNew ? signup : login} className="grid gap-3 text-left">
+      {isNew && <label>Name<input name="name" autoComplete="name" maxLength={40} required className="field" /></label>}
       <label>Email<input name="email" type="email" autoComplete="email" required className="field" /></label>
       <label>Password{isNew && " (8 or more characters)"}
         <input name="password" type="password" autoComplete={isNew ? "new-password" : "current-password"} minLength={isNew ? 8 : undefined} required className="field" />
