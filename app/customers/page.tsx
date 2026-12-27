@@ -12,7 +12,7 @@ async function Customers() {
     <>
       <Header title="Customers" />
       <div className="mb-4"><Modal title="Add utang" label="Add utang"><DebtForm /></Modal></div>
-      <DebtList customers={await getCustomers()} />
+      <DebtList customers={await getCustomers()} search />
     </>
   );
 }
